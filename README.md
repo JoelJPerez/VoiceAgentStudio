@@ -2,20 +2,12 @@
 
 ![Demo de VoiceAgent Studio: asistente de creación de un agente, chat en streaming con Gemini, importación de contactos CSV, monitor de campaña en vivo y dashboard de analítica](docs/media/demo.gif)
 
-> Plataforma de agentes de IA conversacionales para campañas masivas.
-> Proyecto de portafolio — .NET 8 + Angular 17 + Google Gemini + SignalR.
+▶️ **[Ver la demo completa (MP4, 1:59)](https://github.com/JoelJPerez/VoiceAgentStudio/blob/master/docs/media/demo.mp4)**: crear y activar un agente con el asistente de cuatro pasos, conversar con él en el simulador con respuestas en streaming de Gemini, crear una campaña e importar contactos desde CSV, seguirla en el monitor en vivo y revisar una transcripción, y terminar en el dashboard de analítica.
 
 [![CI/CD](https://github.com/JoelJPerez/VoiceAgentStudio/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/JoelJPerez/VoiceAgentStudio/actions)
 
----
-
-## Demo
-
-<!-- Pega aquí el enlace del video subido como adjunto de GitHub (docs/media/demo.mp4) -->
-
-Recorrido completo (2 min): se crea un agente con el asistente de cuatro pasos y se activa, se conversa con él en el simulador con respuestas en streaming de Gemini, se crea una campaña, se importan contactos desde `sample-contacts.csv`, se sigue la ejecución en el monitor en vivo y se revisa una transcripción, y se cierra en el dashboard de analítica.
-
-El video se graba con Playwright contra el stack de Docker Compose: ver [`tools/demo-video`](tools/demo-video/record.mjs).
+> Plataforma de agentes de IA conversacionales para campañas masivas.
+> Proyecto de portafolio — .NET 8 + Angular 17 + Google Gemini + SignalR.
 
 ---
 
