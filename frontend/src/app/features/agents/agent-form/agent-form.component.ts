@@ -229,23 +229,23 @@ import { Agent, AgentStatus } from '../../../core/models/models';
               <div class="review-grid">
                 <div class="review-item">
                   <span class="review-label">Nombre</span>
-                  <span class="review-value">{{ form.get('name')?.value }}</span>
+                  <span class="review-value">{{ basicInfoGroup.get('name')?.value }}</span>
                 </div>
                 <div class="review-item">
                   <span class="review-label">Tono</span>
-                  <span class="review-value">{{ form.get('tone')?.value }}</span>
+                  <span class="review-value">{{ basicInfoGroup.get('tone')?.value }}</span>
                 </div>
                 <div class="review-item">
                   <span class="review-label">Modelo</span>
-                  <span class="review-value">{{ form.get('llmProvider')?.value }} — {{ form.get('modelName')?.value }}</span>
+                  <span class="review-value">{{ llmConfigGroup.get('llmProvider')?.value }} — {{ llmConfigGroup.get('modelName')?.value }}</span>
                 </div>
                 <div class="review-item">
                   <span class="review-label">Temperatura</span>
-                  <span class="review-value">{{ form.get('temperature')?.value }}</span>
+                  <span class="review-value">{{ llmConfigGroup.get('temperature')?.value }}</span>
                 </div>
                 <div class="review-item">
                   <span class="review-label">Escalada automática</span>
-                  <span class="review-value">{{ form.get('autoEscalate')?.value ? 'Sí' : 'No' }}</span>
+                  <span class="review-value">{{ promptGroup.get('autoEscalate')?.value ? 'Sí' : 'No' }}</span>
                 </div>
               </div>
 
@@ -326,11 +326,12 @@ export class AgentFormComponent implements OnInit {
     autoEscalate:        [true]
   });
 
-  // Merged form for submission
+  // Formulario completo: anida los grupos de cada paso (si se esparcieran sus controles aquí,
+  // los controles cambiarían de padre y los grupos de cada paso dejarían de validarse)
   form = this.fb.group({
-    ...this.basicInfoGroup.controls,
-    ...this.llmConfigGroup.controls,
-    ...this.promptGroup.controls
+    basicInfo: this.basicInfoGroup,
+    llmConfig: this.llmConfigGroup,
+    prompt:    this.promptGroup
   });
 
   ngOnInit(): void {
@@ -355,7 +356,7 @@ export class AgentFormComponent implements OnInit {
     this.loadingAgent.set(true);
     this.agentService.getById(id).subscribe({
       next: (agent: Agent) => {
-        this.form.patchValue({
+        const values = {
           name: agent.name, description: agent.description,
           tone: agent.tone, status: agent.status,
           llmProvider: agent.llmProvider, modelName: agent.modelName,
@@ -364,7 +365,9 @@ export class AgentFormComponent implements OnInit {
           companyContext: agent.companyContext,
           escalationKeywords: agent.escalationKeywords,
           autoEscalate: agent.autoEscalate
-        });
+        };
+        // Cada grupo toma solo los campos que tiene
+        this.form.patchValue({ basicInfo: values, llmConfig: values, prompt: values });
         this.loadingAgent.set(false);
       },
       error: () => {
@@ -377,7 +380,11 @@ export class AgentFormComponent implements OnInit {
     if (this.form.invalid) return;
     this.saving.set(true);
 
-    const payload = this.form.value as any;
+    const payload = {
+      ...this.basicInfoGroup.value,
+      ...this.llmConfigGroup.value,
+      ...this.promptGroup.value
+    } as any;
 
     const request$ = this.isEditMode()
       ? this.agentService.update(this.agentId!, payload)
