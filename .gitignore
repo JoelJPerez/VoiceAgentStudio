@@ -430,3 +430,4 @@ Thumbs.db
 
 src/environments/
 *.example
+!.env.example
