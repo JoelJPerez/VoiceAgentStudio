@@ -11,8 +11,8 @@ public class Agent : BaseEntity
     public AgentTone Tone { get; set; } = AgentTone.Professional;
 
     // LLM configuration
-    public LlmProvider LlmProvider { get; set; } = LlmProvider.OpenAI;
-    public string ModelName { get; set; } = "gpt-4o";
+    public LlmProvider LlmProvider { get; set; } = LlmProvider.Gemini;
+    public string ModelName { get; set; } = "gemini-3.5-flash";
     public float Temperature { get; set; } = 0.7f;
     public int MaxTokens { get; set; } = 500;
 

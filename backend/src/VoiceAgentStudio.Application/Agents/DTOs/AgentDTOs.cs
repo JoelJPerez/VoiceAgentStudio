@@ -34,8 +34,8 @@ public class CreateAgentDto
     public string Description { get; set; } = string.Empty;
 
     public AgentTone Tone { get; set; } = AgentTone.Professional;
-    public LlmProvider LlmProvider { get; set; } = LlmProvider.OpenAI;
-    public string ModelName { get; set; } = "gpt-4o";
+    public LlmProvider LlmProvider { get; set; } = LlmProvider.Gemini;
+    public string ModelName { get; set; } = "gemini-3.5-flash";
 
     [Range(0.0, 2.0)]
     public float Temperature { get; set; } = 0.7f;

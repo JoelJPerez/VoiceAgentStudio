@@ -120,9 +120,9 @@ import { Agent, AgentStatus } from '../../../core/models/models';
                       <mat-option value="claude-sonnet-4-6">Claude Sonnet 4.6</mat-option>
                       <mat-option value="claude-haiku-4-5">Claude Haiku 4.5</mat-option>
                     } @else {
-                      <mat-option value="gemini-2.0-flash">Gemini 2.0 Flash (gratis)</mat-option>
-                      <mat-option value="gemini-1.5-flash">Gemini 1.5 Flash</mat-option>
-                      <mat-option value="gemini-1.5-pro">Gemini 1.5 Pro</mat-option>
+                      <mat-option value="gemini-3.5-flash">Gemini 3.5 Flash (gratis)</mat-option>
+                      <mat-option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite</mat-option>
+                      <mat-option value="gemini-flash-latest">Gemini Flash (última)</mat-option>
                     }
                   </mat-select>
                 </mat-form-field>
@@ -312,8 +312,8 @@ export class AgentFormComponent implements OnInit {
   });
 
   llmConfigGroup = this.fb.group({
-    llmProvider: ['OpenAI', Validators.required],
-    modelName:   ['gpt-4o', Validators.required],
+    llmProvider: ['Gemini', Validators.required],
+    modelName:   ['gemini-3.5-flash', Validators.required],
     temperature: [0.7],
     maxTokens:   [500]
   });
@@ -345,7 +345,7 @@ export class AgentFormComponent implements OnInit {
       const defaults: Record<string, string> = {
         OpenAI:    'gpt-4o',
         Anthropic: 'claude-sonnet-4-6',
-        Gemini:    'gemini-2.0-flash'
+        Gemini:    'gemini-3.5-flash'
       };
       this.llmConfigGroup.get('modelName')?.setValue(defaults[provider ?? 'Gemini']);
     });

@@ -33,8 +33,8 @@ public static class DatabaseSeeder
             Description = "Agente especializado en venta consultiva de planes de telefonía móvil.",
             Status = AgentStatus.Active,
             Tone = AgentTone.Friendly,
-            LlmProvider = LlmProvider.OpenAI,
-            ModelName = "gpt-4o",
+            LlmProvider = LlmProvider.Gemini,
+            ModelName = "gemini-3.5-flash",
             Temperature = 0.75f,
             MaxTokens = 400,
             SystemPrompt = """
@@ -58,8 +58,8 @@ public static class DatabaseSeeder
             Description = "Confirma y reagenda citas médicas de forma proactiva.",
             Status = AgentStatus.Active,
             Tone = AgentTone.Empathetic,
-            LlmProvider = LlmProvider.OpenAI,
-            ModelName = "gpt-4o",
+            LlmProvider = LlmProvider.Gemini,
+            ModelName = "gemini-3.5-flash",
             Temperature = 0.5f,
             MaxTokens = 300,
             SystemPrompt = """

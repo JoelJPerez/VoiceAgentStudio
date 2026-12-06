@@ -8,7 +8,7 @@ namespace VoiceAgentStudio.Infrastructure.AI;
 
 /// <summary>
 /// Google Gemini provider using the REST API with Server-Sent Events streaming.
-/// Free tier: gemini-2.0-flash — 15 RPM, 1M TPM.
+/// Modelo por defecto: gemini-3.5-flash (disponible en el free tier).
 /// </summary>
 public class GeminiProvider : IAiProvider
 {
@@ -30,7 +30,7 @@ public class GeminiProvider : IAiProvider
         AiCompletionRequest request,
         [EnumeratorCancellation] CancellationToken ct = default)
     {
-        var model = string.IsNullOrWhiteSpace(request.ModelName) ? "gemini-2.0-flash" : request.ModelName;
+        var model = string.IsNullOrWhiteSpace(request.ModelName) ? "gemini-3.5-flash" : request.ModelName;
         var url = $"{BaseUrl}/{model}:streamGenerateContent?alt=sse&key={_apiKey}";
         var body = BuildRequestBody(request);
         var content = new StringContent(
