@@ -1,6 +1,6 @@
 # VoiceAgent Studio
 
-![Demo de VoiceAgent Studio: asistente de creación de un agente, chat en streaming con Gemini, importación de contactos CSV, monitor de campaña en vivo y dashboard de analítica](docs/media/demo.gif)
+![Demo de VoiceAgent Studio: asistente de creación de un agente, chat en streaming con Gemini, importación de contactos CSV, monitor de campaña en vivo y dashboard de analítica](https://github.com/user-attachments/assets/f50ca0b2-b6df-43c1-bfcd-caf8ac6edbad)
 
 ▶️ **[Ver la demo completa (MP4, 1:59)](https://github.com/JoelJPerez/VoiceAgentStudio/blob/master/docs/media/demo.mp4)**: crear y activar un agente con el asistente de cuatro pasos, conversar con él en el simulador con respuestas en streaming de Gemini, crear una campaña e importar contactos desde CSV, seguirla en el monitor en vivo y revisar una transcripción, y terminar en el dashboard de analítica.
 
