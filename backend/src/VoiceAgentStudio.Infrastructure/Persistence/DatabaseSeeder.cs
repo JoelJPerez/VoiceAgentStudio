@@ -34,7 +34,7 @@ public static class DatabaseSeeder
             Status = AgentStatus.Active,
             Tone = AgentTone.Friendly,
             LlmProvider = LlmProvider.Gemini,
-            ModelName = "gemini-3.5-flash",
+            ModelName = "gemini-3.5-flash-lite",
             Temperature = 0.75f,
             MaxTokens = 400,
             SystemPrompt = """
@@ -59,7 +59,7 @@ public static class DatabaseSeeder
             Status = AgentStatus.Active,
             Tone = AgentTone.Empathetic,
             LlmProvider = LlmProvider.Gemini,
-            ModelName = "gemini-3.5-flash",
+            ModelName = "gemini-3.5-flash-lite",
             Temperature = 0.5f,
             MaxTokens = 300,
             SystemPrompt = """
