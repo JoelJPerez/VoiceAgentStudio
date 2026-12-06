@@ -211,25 +211,28 @@ public class CampaignExecutionService : BackgroundService
 
     private static string BuildOpeningMessage(Contact contact, Agent agent)
     {
-        var base64 = !string.IsNullOrWhiteSpace(contact.CustomContext)
-            ? $" Additional context: {contact.CustomContext}."
+        var context = !string.IsNullOrWhiteSpace(contact.CustomContext)
+            ? $" Contexto: {contact.CustomContext}."
             : string.Empty;
 
-        return $"Hello, my name is {contact.FullName}.{base64} I'm available to talk.";
+        return $"Hola, soy {contact.FullName}.{context} Tengo unos minutos para hablar.";
     }
 
+    // Palabras clave en español (idioma de los agentes) y en inglés
     private static IntentionType DetectIntention(string response)
     {
         var lower = response.ToLowerInvariant();
 
-        if (lower.Contains("transfer") || lower.Contains("human agent") || lower.Contains("supervisor"))
+        bool Has(params string[] words) => words.Any(lower.Contains);
+
+        if (Has("transfer", "asesor humano", "agente humano", "human agent", "supervisor"))
             return IntentionType.NeedsHuman;
-        if (lower.Contains("thank") || lower.Contains("perfect") || lower.Contains("great"))
-            return IntentionType.Satisfied;
-        if (lower.Contains("not interested") || lower.Contains("cancel") || lower.Contains("no, thank"))
+        if (Has("no le interesa", "no te interesa", "not interested", "cancel", "no, thank"))
             return IntentionType.Objection;
-        if (lower.Contains("schedule") || lower.Contains("appointment") || lower.Contains("demo"))
+        if (Has("agend", "activación", "activamos", "schedule", "appointment", "demo"))
             return IntentionType.Closed;
+        if (Has("gracias", "perfecto", "excelente", "thank", "perfect", "great"))
+            return IntentionType.Satisfied;
 
         return IntentionType.Interested;
     }
