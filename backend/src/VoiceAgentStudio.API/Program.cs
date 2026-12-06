@@ -149,5 +149,6 @@ app.MapControllers();
 
 // ── SignalR Hubs ──────────────────────────────────────────────────────
 app.MapHub<VoiceAgentStudio.API.Hubs.ChatHub>("/hubs/chat");
+app.MapHub<VoiceAgentStudio.API.Hubs.CampaignMonitorHub>("/hubs/campaign-monitor");
 
 app.Run();
