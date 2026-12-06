@@ -428,6 +428,5 @@ testem.log
 .DS_Store
 Thumbs.db
 
-src/environments/
 *.example
 !.env.example
