@@ -14,7 +14,7 @@
 | Frontend | Angular 17 (standalone), Angular Material, RxJS, Signals, Chart.js, SignalR client |
 | Backend | .NET 8, ASP.NET Core, Clean Architecture |
 | Base de datos | SQL Server 2022, Entity Framework Core 8 |
-| IA | Google Gemini 3.5 Flash — interfaz proveedor-agnóstica (`IAiProvider`) |
+| IA | Google Gemini 3.5 Flash-Lite — interfaz proveedor-agnóstica (`IAiProvider`) |
 | Tiempo real | SignalR: chat en streaming y monitor de campañas en vivo |
 | Auth | JWT Bearer Tokens |
 | Infra | Docker, Docker Compose, nginx, GitHub Actions CI/CD |

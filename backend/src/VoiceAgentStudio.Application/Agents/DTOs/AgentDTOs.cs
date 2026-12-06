@@ -35,7 +35,7 @@ public class CreateAgentDto
 
     public AgentTone Tone { get; set; } = AgentTone.Professional;
     public LlmProvider LlmProvider { get; set; } = LlmProvider.Gemini;
-    public string ModelName { get; set; } = "gemini-3.5-flash";
+    public string ModelName { get; set; } = "gemini-3.5-flash-lite";
 
     [Range(0.0, 2.0)]
     public float Temperature { get; set; } = 0.7f;

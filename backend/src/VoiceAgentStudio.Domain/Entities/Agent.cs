@@ -12,7 +12,7 @@ public class Agent : BaseEntity
 
     // LLM configuration
     public LlmProvider LlmProvider { get; set; } = LlmProvider.Gemini;
-    public string ModelName { get; set; } = "gemini-3.5-flash";
+    public string ModelName { get; set; } = "gemini-3.5-flash-lite";
     public float Temperature { get; set; } = 0.7f;
     public int MaxTokens { get; set; } = 500;
 

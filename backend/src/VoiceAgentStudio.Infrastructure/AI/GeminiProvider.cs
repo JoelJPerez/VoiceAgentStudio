@@ -8,7 +8,7 @@ namespace VoiceAgentStudio.Infrastructure.AI;
 
 /// <summary>
 /// Google Gemini provider using the REST API with Server-Sent Events streaming.
-/// Modelo por defecto: gemini-3.5-flash (disponible en el free tier).
+/// Modelo por defecto: gemini-3.5-flash-lite (el free tier de gemini-3.5-flash solo admite 20 peticiones al día).
 /// </summary>
 public class GeminiProvider : IAiProvider
 {
@@ -30,7 +30,7 @@ public class GeminiProvider : IAiProvider
         AiCompletionRequest request,
         [EnumeratorCancellation] CancellationToken ct = default)
     {
-        var model = string.IsNullOrWhiteSpace(request.ModelName) ? "gemini-3.5-flash" : request.ModelName;
+        var model = string.IsNullOrWhiteSpace(request.ModelName) ? "gemini-3.5-flash-lite" : request.ModelName;
         var url = $"{BaseUrl}/{model}:streamGenerateContent?alt=sse";
         var body = BuildRequestBody(request);
         var content = new StringContent(
@@ -115,7 +115,7 @@ public class GeminiProvider : IAiProvider
         // Los modelos Gemini 3 razonan por defecto y esos tokens cuentan dentro de maxOutputTokens:
         // con el límite del agente la respuesta salía cortada. Para un agente conversacional basta
         // el nivel mínimo de razonamiento.
-        // Sin modelo se usa gemini-3.5-flash, que también razona
+        // Sin modelo se usa gemini-3.5-flash-lite, que también razona
         if (string.IsNullOrWhiteSpace(request.ModelName)
             || request.ModelName.StartsWith("gemini-3", StringComparison.OrdinalIgnoreCase))
             config["thinkingConfig"] = new { thinkingLevel = "minimal" };
