@@ -41,7 +41,8 @@ jobs:
       #   run: dotnet test --no-build --configuration Release
 
       - name: Publish artifact
-        run: dotnet publish src/VoiceAgentStudio.API/VoiceAgentStudio.API.csproj \
+        run: |
+          dotnet publish src/VoiceAgentStudio.API/VoiceAgentStudio.API.csproj \
           --configuration Release \
           --output ./publish \
           --no-build
