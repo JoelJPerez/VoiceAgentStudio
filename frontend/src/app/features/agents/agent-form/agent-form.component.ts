@@ -122,7 +122,6 @@ import { Agent, AgentStatus } from '../../../core/models/models';
                     } @else {
                       <mat-option value="gemini-3.5-flash">Gemini 3.5 Flash (gratis)</mat-option>
                       <mat-option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite</mat-option>
-                      <mat-option value="gemini-flash-latest">Gemini Flash (última)</mat-option>
                     }
                   </mat-select>
                 </mat-form-field>
