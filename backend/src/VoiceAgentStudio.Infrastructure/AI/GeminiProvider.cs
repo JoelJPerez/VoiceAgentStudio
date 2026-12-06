@@ -100,12 +100,27 @@ public class GeminiProvider : IAiProvider
                 parts = new[] { new { text = request.SystemPrompt } }
             },
             contents,
-            generationConfig = new
-            {
-                temperature = request.Temperature,
-                maxOutputTokens = request.MaxTokens
-            }
+            generationConfig = BuildGenerationConfig(request)
         };
+    }
+
+    private static Dictionary<string, object> BuildGenerationConfig(AiCompletionRequest request)
+    {
+        var config = new Dictionary<string, object>
+        {
+            ["temperature"] = request.Temperature,
+            ["maxOutputTokens"] = request.MaxTokens
+        };
+
+        // Los modelos Gemini 3 razonan por defecto y esos tokens cuentan dentro de maxOutputTokens:
+        // con el límite del agente la respuesta salía cortada. Para un agente conversacional basta
+        // el nivel mínimo de razonamiento.
+        // Sin modelo se usa gemini-3.5-flash, que también razona
+        if (string.IsNullOrWhiteSpace(request.ModelName)
+            || request.ModelName.StartsWith("gemini-3", StringComparison.OrdinalIgnoreCase))
+            config["thinkingConfig"] = new { thinkingLevel = "minimal" };
+
+        return config;
     }
 
     private static string? ExtractTextToken(string json)
