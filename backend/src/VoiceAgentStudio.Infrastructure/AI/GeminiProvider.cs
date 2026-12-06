@@ -31,7 +31,7 @@ public class GeminiProvider : IAiProvider
         [EnumeratorCancellation] CancellationToken ct = default)
     {
         var model = string.IsNullOrWhiteSpace(request.ModelName) ? "gemini-3.5-flash" : request.ModelName;
-        var url = $"{BaseUrl}/{model}:streamGenerateContent?alt=sse&key={_apiKey}";
+        var url = $"{BaseUrl}/{model}:streamGenerateContent?alt=sse";
         var body = BuildRequestBody(request);
         var content = new StringContent(
             JsonSerializer.Serialize(body),
@@ -39,6 +39,8 @@ public class GeminiProvider : IAiProvider
             "application/json");
 
         var httpRequest = new HttpRequestMessage(HttpMethod.Post, url) { Content = content };
+        // La clave va en cabecera y no en la URL, para que no quede en los logs de HttpClient
+        httpRequest.Headers.Add("x-goog-api-key", _apiKey);
 
         HttpResponseMessage response;
         try
