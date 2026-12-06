@@ -77,6 +77,9 @@ public static class DatabaseSeeder
 
         context.Agents.AddRange(agentSales, agentReminder);
 
+        // ── Campañas de ejemplo para el dashboard ─────────────────────
+        DemoDataSeeder.Seed(context, adminUser.Id, agentSales, agentReminder);
+
         await context.SaveChangesAsync();
     }
 }
