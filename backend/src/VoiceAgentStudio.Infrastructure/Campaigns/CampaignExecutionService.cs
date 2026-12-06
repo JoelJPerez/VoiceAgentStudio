@@ -180,7 +180,8 @@ public class CampaignExecutionService : BackgroundService
         {
             _logger.LogWarning(ex, "Session {Id} failed: {Msg}", session.Id, ex.Message);
             session.Status = SessionStatus.Failed;
-            session.EscalationReason = ex.Message;
+            // La columna admite 500 caracteres: un error largo del proveedor no debe impedir guardar la sesión
+            session.EscalationReason = ex.Message.Length > 500 ? ex.Message[..500] : ex.Message;
         }
 
         // ── 6. Persist messages and finalize session ──────────────────
